@@ -127,7 +127,7 @@ for number in range(1,101):
 
 ### loop
 * While and for loop
-##### While
+### While
 ```python
 from datetime import datetime
 wait_until= (datetime.now().second+2)%60
@@ -135,8 +135,8 @@ while datetime.now().second !=wait_until:
     pass #used for empty code body
 print(f'we are at {wait_until} seconds!')
 ```
-* Break : used to break from closest  loop.
-* Continue : Skip the content next to it.
+* Break: used to break from closest loop.
+* Continue: Skip the content next to it.
 
 **Break-else**
 ```python
@@ -148,8 +148,37 @@ while i<n:
         break;
     i+=1
 else:
-    print("break statement didn't executed")
+    print("break statement didn't execute")
+
+Output:
+if n==10 -> break statement didn't execute.
+if n==11 -> break skip else
 ```
+### For loop
+```python
+for i in range(0,10):
+    print(i)
+```
+* Break: used to break from the closest loop.
+* Continue: Skip the content next to it.
+
+**Break-else**
+```python
+n=11
+for i in range(0,n):
+    if i==10:
+        print("break skip else")
+        break;
+    i+=1
+else:
+    print("break statement didn't execute")
+
+Output:
+if n==10 -> break statement didn't execute.
+if n==11 -> break skip else
+```
+
+
 
 
 
