@@ -48,13 +48,112 @@ my_tuple = (1,2,3)
 ```
 
 ### Dictionaries : {key:value}
-* Key-value pairs
+* Key-value pairs [unique key : int, float, string]
 ```python
 my_dictionary={
      'apple':'A red apple'
      'bear':'A scary animal'
 }
 ```
+
+# Operator
+
+### Arithmetic operator
+```python
+ 
+   # add / sub
+   1+1 -> 2
+   1-1 -> 0
+
+   #  Multiply
+   4*5 -> 20
+   5**2 -> 5^2 -> 25
+   
+   # Divide /modulus
+     20/5 -> 4.0(float or decimal value)
+     20//5 -> 4 (int)
+     19%5 -> 4 (remainder)(int)
+  
+   # String
+     'Mohit'+' Negi' -> 'Mohit Negi'
+     'M_'*4 -> repeat M_ 4 times ->'M_M_M_M_'
+```
+
+### Comparision:
+```python
+==, <,<=,>,>=
+```
+### Logical
+```python
+AND, OR, NOT
+```
+### Membership
+```python
+1 in [1,2,3,4,5,6]  #True
+10 in [1,2,3,4,5,6] #False
+
+'cat' in 'my pet cat' #True
+'cat' in 'catiiiiiii' #True : as catiiii contains cat
+```
+
+# Control Flow
+### if_elif_else
+```python
+   if condition:
+   elif condition:
+   else: 
+```
+**EXAMPLE**
+```python
+# write a program that prints 
+# 'FizzBuzz' if num divisible by 15
+# 'Fizz' if num divisible by 3
+# 'Buzz' if num divisible by 5 else print number
+
+for number in range(1,101):
+    if number % 15 ==0:
+        print("FizzBuzz")
+    elif number % 3 ==0:
+        print("Fizz")
+    elif number % 5==0:
+        print("Buzz")
+    else:
+        print(number)
+
+# LIST COMPREHENSION VERSION
+['FizzBuzz' if number % 15 ==0 else "Fizz" if number % 3 ==0 else "Buzz" if number % 5==0 else number for number in range(0,101)]
+
+```
+
+### loop
+* While and for loop
+##### While
+```python
+from datetime import datetime
+wait_until= (datetime.now().second+2)%60
+while datetime.now().second !=wait_until:
+    pass #used for empty code body
+print(f'we are at {wait_until} seconds!')
+```
+* Break : used to break from closest  loop.
+* Continue : Skip the content next to it.
+
+**Break-else**
+```python
+n=11
+i=0
+while i<n:
+    if i==10:
+        print("break skip else")
+        break;
+    i+=1
+else:
+    print("break statement didn't executed")
+```
+
+
+
+
 
 
 
