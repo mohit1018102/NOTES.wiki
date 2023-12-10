@@ -178,6 +178,36 @@ if n==10 -> break statement didn't execute.
 if n==11 -> break skip else
 ```
 
+# Function in python
+```python
+def multiply_by_three(n):
+    return n*3
+```
+* return type NoneType, tuple(more than one value), single value
+
+## Postional parameter & Named Parameter
+```python
+def add_numbers(a,b,c=1):
+    return a+b+c
+
+add_numbers(1,2,c=3)
+# positional parameter (a,b), Named parameter (c [default value 1])
+```
+## *args [Positional argument] , **kwargs[Keyword argument]
+```python
+import math
+def operation(*args,**kwargs):
+    if kwargs.get('operation')=='add':
+        print(sum(args))
+    elif kwargs.get('operation')=='multiply':
+        print(math.prod(args))
+    else:
+        print("send : operation=\'add\' or operation=\'multiply\'")
+```
+```python
+operation(1,2,3,4,5,operation="multiply")
+```
+
 
 
 
