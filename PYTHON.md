@@ -208,6 +208,122 @@ def operation(*args,**kwargs):
 operation(1,2,3,4,5,operation="multiply")
 ```
 
+## Inner function:
+```python
+# a*b+c
+def multiply_and_add(a,b,c):
+    def multiply(a,b):
+        return a*b
+    return multiply(a,b)+c
+```
+```python
+multiply_and_add(2,3,1)
+```
+## Lambda function : function w/o name [single line]
+```python
+(lambda x: x+3)(5)
+```
+```cmd
+output: 8
+```
+
+# Data Structure in detail
+
+## LIST :[]
+```python
+my_list=[1,2,3,4,5]
+# list_var[start:end:jumps]  start to end -1
+
+my_list[0:6:2] # [1,3,5]
+my_list[0:6:-1] # [5,4,3,2,1]
+
+# Using range to create list.
+my_list=list(range(101))
+
+# Insertion
+my_list.append(5) # add at the end of list
+my_list.insert(3, 'a new value') # add at location 3
+
+# Deletion
+my_list.remove('a new value')
+my_list.pop()
+
+# Reference
+a=[1,2,3,4,5] 
+b=a # reference to same memory location
+a.append(6)
+print(a)  # [1,2,3,4,5,6]
+
+# Copy
+c=a.copy() # pointing to new copy
+a.append(7)
+print(c) #[1,2,3,4,5,6]
+```
+
+## Tuple and set
+```python
+# set
+my_set={1,2,3}
+
+# add element
+my_set.add(4) # {1, 2, 3, 4}
+
+# delete element
+my_set.discard(2) # {1, 3, 4}
+```
+
+## List and dictionary
+```python
+animals={'a':'aadvark',
+         'b':'bear',
+         'c':'cat'
+}
+
+# add
+animals['d']='dog'
+
+# keys and values
+print(animals.keys()) #dict_keys(['a', 'b', 'c', 'd'])
+print(animals.values()) #dict_values(['aadvark', 'bear', 'cat', 'dog'])
+
+# error
+# animal['e'] key not found
+# safe way use get('e')
+if animals.get('e')==None: # safe way to access value from dict
+    print("key not found")
+else:
+    animal.get('e')
+```
+
+```python
+# LIST and Dictionary
+animals={'a':['aadvark'],
+         'b':['bear'],
+         'c':['cat']
+}
+
+# animals['d'].append("dog") KeyError
+# solution 1:
+if 'd' not in animals:
+    animals['d']=[]
+animals['d']=['dog']
+
+# items()
+list(animals.items()) # [('a', ['aadvark']), ('b', ['bear']), ('c', ['cat']), ('d', ['dog'])]
+
+# Solution 2 : use Default Dictionary
+from collections import defaultdict
+animals= defaultdict(list)
+print(animals)             # defaultdict(<class 'list'>, {})
+animals['d'].append('dog')
+print(animals) # defaultdict(<class 'list'>, {'d': ['dog']})
+
+# default []
+animals['e'] # []
+```
+
+
+
 
 
 
