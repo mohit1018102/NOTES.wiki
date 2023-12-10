@@ -120,12 +120,12 @@ for number in range(1,101):
     else:
         print(number)
 
-# LIST COMPREHENSION VERSION
+#### LIST COMPREHENSION VERSION
 ['FizzBuzz' if number % 15 ==0 else "Fizz" if number % 3 ==0 else "Buzz" if number % 5==0 else number for number in range(0,101)]
 
 ```
 
-### loop
+## loop
 * While and for loop
 ### While
 ```python
