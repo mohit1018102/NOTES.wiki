@@ -277,7 +277,24 @@ multiply_and_add(2,3,1)
 ```cmd
 output: 8
 ```
+## Decorators: use to modify the behavior of Function
+```python
+def multiply_factor(func):
+    def wrapper(a,b):
+        x=func(a,b)
+        x=x**0.5
+        return x
+    return wrapper
 
+@multiply_factor
+def add_two_number(a,b):
+    return a+b
+```
+```python
+add_two_number(21,4)
+# add_two_number= multiply_factor(add_two_number)
+# output : 5.0
+```
 # Data Structure in detail
 
 ## LIST :[]
