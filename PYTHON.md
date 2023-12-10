@@ -322,6 +322,32 @@ print(animals) # defaultdict(<class 'list'>, {'d': ['dog']})
 animals['e'] # []
 ```
 
+# List Comprehensions :
+```python
+#list
+my_list=[1,2,3,4,5]
+# 2* item
+[2*item for item in range(0,11)] # [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
+
+# filter
+[2* item for item in range(0,11) if item%2==0] # [0, 4, 8, 12, 16, 20]
+```
+#### with function
+```python
+# with function
+my_string="My name is xyz. I live in y place."
+
+def clean_word(word):
+    return word.replace('.',"").lower()
+
+[clean_word(word) for word in my_string.split()] # ['my', 'name', 'is', 'xyz', 'i', 'live', 'in', 'y', 'place']
+```
+#### Nested list comprehension
+```python
+# Nested list comprehension
+[[word for word in sentence.split()] for sentence in my_string.split(".") if sentence!=""]
+# [['My', 'name', 'is', 'xyz'], ['I', 'live', 'in', 'y', 'place']]
+```
 
 
 
