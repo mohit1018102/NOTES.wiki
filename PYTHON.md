@@ -440,6 +440,64 @@ animals.items()
 #{'a': 'aadvark', 'b': 'bear', 'c': 'cat'}
 ```
 
+# Class
+```python
+class Student:
+    school="Aps" # static variable : can be called using class name
+    def __init__(self,name,e_number):
+        print("~~~~ CONSTRUCTOR ~~~~~")
+        self.name=name # instance attribute: accessed outside
+        self.e_number=e_number # instance attribute: accessed outside
+        self._fees=123 # protected
+        self.__due=0   # private
+    
+    def static_function(): # no self
+        return Student.school
+    
+    def __del__(self): 
+        print("xxxxx lamao dead :xxxx")
+    
+    
+     def print_details(self): # instance Method
+        print(f'student_name : {self.name}, Rollno:{self.e_number}, School_name:{Student.static_function()}')
+```
+```python
+def function():
+    mohit=Student("mohit",123)
+    mohit.print_details()
+
+function()
+# ~~~~ CONSTRUCTOR ~~~~~
+# student_name : mohit, Rollno:123
+# xxxxx lamao dead :xxxx
+```
+## Inheritance
+```python
+class Animal:
+    def __init__(self):
+        print("Animal created")
+    def speak(self):
+        print("Animal has different voice")
+
+class Dog(Animal): # inheritance
+    def __init__(self,name):
+        super().__init__() # calling parent init
+        self.name=name
+    
+    def speak(self):
+        super().speak() # parent speak
+        print("woof woof")
+```
+```python
+coco=Dog("coco")
+coco.speak()
+
+#Animal created
+#Animal has different voice
+#woof woof
+
+```
+
 
 
 
