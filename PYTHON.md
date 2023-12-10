@@ -9,9 +9,60 @@ print("Hello Python World!")
 * Shift+Enter -> to run a cell
 
 # Variable and Types
-1. **Number**: int (1), float or Decimal (1.0), complex Number (2j).
-2. **Strings** : '1' , '1'+'1'='11' # string concatenation
-3. **booleans** : True, False
+### **Number**: int (1), float or Decimal (1.0), complex Number (2j).
+```python
+20/4 # float
+int + float =float
+
+int('100') #100 string to int
+int('100',2) # 4 string to base 2
+
+#casting
+int(20/4) # int is a built-in class that breaks capitalization rules
+
+# round function
+round(14/3) # 3
+round(14/3,2) # 4.67 round till 2 decimal point
+
+# Problem with float: float uses approximation, which might cause decimal issues
+1.2-1.0 #0.199999999999999.....
+# solution 1
+round(1.2-1.0) # 2
+```
+##### Use Decimal module
+```python
+from decimal import Decimal,getcontext
+Decimal(1.2) # Decimal('1.1999999999999999555910790149937383830547332763671875') 
+# 1.2 !=1.2 that why we are getting the above case
+# a variable class that can be used to represent a correctly rounded decimal number in Python
+```
+### **Strings** : '1' , '1'+'1'='11' # string concatenation
+```python
+name='My name is Mohit Negi'
+name[0] # 'M'
+
+# Slicing
+name[0:7:1] #'My name' 
+# 0 -6 [7(exclusive)]
+
+# REVERSE STRING
+name[len(name)::-1] # 'igeN tihoM si eman yM'
+```
+
+### **booleans** : True, False
+```python
+bool(1) #True
+bool(0) # False
+bool(-1) # True
+
+bool('True') # True
+bool('False') # True
+bool('') # False empty string is False otherwise True
+
+bool({}) # False
+bool([]) # False
+```
+
 ```python
 x=1
 # type function returns the type of the variable
@@ -235,7 +286,7 @@ my_list=[1,2,3,4,5]
 # list_var[start:end:jumps]  start to end -1
 
 my_list[0:6:2] # [1,3,5]
-my_list[0:6:-1] # [5,4,3,2,1]
+my_list[6:0:-1] # [5,4,3,2,1]
 
 # Using range to create list.
 my_list=list(range(101))
@@ -323,6 +374,7 @@ animals['e'] # []
 ```
 
 # List Comprehensions :
+### List comprehension offers a shorter syntax when you want to create a new list based on the values of an existing list.
 ```python
 #list
 my_list=[1,2,3,4,5]
@@ -347,6 +399,28 @@ def clean_word(word):
 # Nested list comprehension
 [[word for word in sentence.split()] for sentence in my_string.split(".") if sentence!=""]
 # [['My', 'name', 'is', 'xyz'], ['I', 'live', 'in', 'y', 'place']]
+```
+
+# Dictionary Comprehension
+### Dictionary comprehension offers a shorter syntax when you want to create a new Dictionary based on the values of an existing list/dictionary.
+
+```python
+animals={'a':'aadvark',
+         'b':'bear',
+         'c':'cat'
+}
+animals.items()
+# dict_items([('a', 'aadvark'), ('b', 'bear'), ('c', 'cat')])
+```
+
+```python
+{item[0]:item[1] for item in animals.items()}
+#{'a': 'aadvark', 'b': 'bear', 'c': 'cat'}
+```
+### or
+```python
+{key:value for key,value in animals.items()}
+#{'a': 'aadvark', 'b': 'bear', 'c': 'cat'}
 ```
 
 
