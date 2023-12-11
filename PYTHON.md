@@ -694,6 +694,50 @@ hello world!
 |___ add_module.py
 ```
 
+## add_module.py : Module
+```python
+def add(a,b):
+    return a+b
+
+print(f'name is {__name__}')
+
+
+if __name__=='__main__': # only used as import 
+    print('This is a module, use using \n*import add_module*')
+```
+## utility : Package
+### <code>__init__.py</code>
+```python
+print(f'name is {__name__}')
+```
+## caculate.py
+```python
+def square_root(n):
+    return n**0.5
+
+print(f'name is {__name__}')
+```
+## main-program.py
+```python
+from add_module import add
+from utility.calculate import square_root
+
+print("hello world")
+print(f'add 1 and 2 :{add(1,2)}')
+print(f'sqr root 25 :{square_root(25)}')
+
+print(f'name is {__name__}')
+```
+```cmd
+output:
+name is add_module
+name is utility
+name is utility.calculate
+hello world
+add 1 and 2 :3
+sqr root 25 :5.0
+```
+
 
 
 
