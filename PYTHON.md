@@ -498,6 +498,207 @@ coco.speak()
 
 ```
 
+# Exception try/except/finally
+* used to handle exceptions
+```python
+try:
+    1/0
+except Exception as e:
+    print("can't divide by 0")
+finally:
+    print("release resources")
+```
+
+## using decorator
+```python
+def handle_exception(func):
+    def wrapper(a,b):
+        try:
+            return func(a,b)
+        except TypeError:
+            print("There was a type error")
+        except ZeroDivisionError:
+            print("can't divide by zero")
+        except Exception:
+            print("unknown error")
+    return wrapper
+
+@handle_exception
+def divide_fn(a,b):
+    return a/b
+```
+```python
+divide_fn(1,2) # 0.5
+```
+```python
+divide_fn(1,0) # can't divide by zero
+```
+## Raising Error
+```python
+@handle_exception
+def divide_fn(a,b):
+    raise Exception()
+    return 
+```
+```python
+@handle_exception
+def divide_fn(a,b):
+    raise ZeroDivisionError()
+    return 
+```
+
+## Custom Exception
+```python
+class CustomException(Exception):
+    pass
+
+def causeError():
+    raise CustomException("custom error")
+``
+```python
+causeError()
+```
+```python
+---------------------------------------------------------------------------
+CustomException                           Traceback (most recent call last)
+Cell In[206], line 1
+----> 1 causeError()
+
+Cell In[205], line 5, in causeError()
+      4 def causeError():
+----> 5     raise CustomException("custom error")
+
+CustomException: custom error
+```
+
+# Thread And Process
+[process]-[contains thread]
+## Thread
+```python
+import threading
+import time
+
+def long_square(n):
+    time.sleep(1)
+    results[n]=n**2
+results={} # Thread share memory, the result can be updated on the dictionary.
+thread_list=[threading.Thread(target=long_square,args=(n,)) for n in range(0,10)]
+
+[t.start() for t in thread_list] # TO start thread
+
+[t.join() for t in thread_list]   # hold the program till all thread get executed
+print(results) 
+
+# {0: 0, 1: 1, 2: 4, 3: 9, 4: 16, 5: 25, 7: 49, 6: 36, 8: 64, 9: 81}
+```
+## Process
+```python
+from multiprocess import Process
+
+def long_square(n):
+    time.sleep(1)
+    results[n]=n**2
+results={}
+
+process_list=[Process(target=long_square,args=(n,)) for n in range(0,100)]
+[p.start() for p in process_list]
+
+[p.join() for p in process_list]  
+print(results)
+# {}
+# here we have to use file or ipc to update result
+```
+
+# Working with files
+### Read
+```python
+file=open('data.txt',"r")
+file.readline()
+```
+### write
+```python
+file=open('data.txt',"w")
+file.write("line1\n")
+file.write("line2\n")
+file.write("line3\n")
+file.write("line4\n")
+file.close()
+
+line1
+line2
+line3
+line4
+```
+### Append
+```python
+file=open('data.txt',"a")
+file.write("line1\n")
+file.write("line2\n")
+file.write("line3\n")
+file.write("line4\n")
+file.close()
+
+line1
+line2
+line3
+line4
+line1
+line2
+line3
+line4
+```
+# with open
+```python
+with open("data.txt",'a') as f:
+    f.write("something")
+    f.write(" else")
+
+
+line1
+line2
+line3
+line4
+line1
+line2
+line3
+line4
+something else
+```
+# ArgParser : pass arguement from command line
+```python
+from argparse import ArgumentParser
+
+
+parser=ArgumentParser()
+parser.add_argument("--output",'-o',required=True, help='destination_file')
+parser.add_argument("--text",'-t',required=True, help='text to be written')
+
+args=parser.parse_args()
+with open(args.output,'a') as f:
+    f.write(args.text)
+```
+```cmd
+>> python .\main-program.py -o output.txt -t "hello world!"
+hello world!
+```
+# Packages and Module
+
+* Module is a file.py
+* Package is a collection Modules and also contain <code>__init__.py</code> file
+
+```python
+├───utility
+|   |____ __init__.py
+|   |____ calculate.py
+└─── main-program.py
+|___ add_module.py
+```
+
+
+
+
+
+
 
 
 
