@@ -41,3 +41,33 @@ The Pipfile.lock is intended to specify, based on the packages present in Pipfil
 ```cmd
 pipenv lock
 ```
+
+### To launch virtual Env
+```cmd
+pipenv shell
+```
+* to exit
+```cmd
+exit
+```
+### Setting Env Variable
+* by default FLASK_APP =app
+```cmd
+set FLASK_APP=urlshort
+set FLASK_DEBUG=1
+```
+* FLASK_DEBUG: runs the server in debug mode. live changes reflect on the site.
+* FLASK_APP : setting app name to urlshort(python file)
+### Run app
+```cmd
+flask run
+```
+# .env : For Env variable
+This file will be loaded automatically with **pipenv shell** or **pipenv run** your_command and the environment variables will be available.
+```txt
+FLASK_APP=urlshort
+FLASK_DEBUG=1
+```
+* no need to set env every time, it gets automatically loaded on **pipenv shell**
+
+
