@@ -104,6 +104,10 @@ Jinja is a fast, expressive, extensible templating engine. Special placeholders 
 ```HTML
 <h1> hello {{name}} !! </h1>
 ```
+### flash
+```python
+flash(f'{request.form['code']} short name has already been taken, please select another name!!')
+```
 # Adding requests to function
 
 ```python
@@ -115,3 +119,33 @@ def your_url():
         # blocking get access, redirected to home
         return redirect(url_for('home'))
 ```
+* do something
+```python
+return render_template("your_url.html",code=request.form['code'],site_prefix=ip) # reteriving data from post request
+return render_template("your_url.html",code=request.args['code']) # reteriving data from get request
+```
+# creating link for files from static
+```python
+# static : icon, css, logo, used to store userfiles
+return redirect(url_for('static',filename='files/'+file_name.ext)) # return files
+```
+# Redirect to the link
+```python
+return redirect(url)
+```
+# getting data from link
+```python
+@app.route('/<string:code>') #  home page
+def redirect_to_url(code):
+    if cond:
+        # do something
+    return abort(404) # raise error
+```
+# handle error
+```python
+@app.errorhandler(404)
+def page_not_found(error):
+    return render_template('page_not_found.html'),404
+```
+
+
