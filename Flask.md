@@ -106,11 +106,26 @@ Jinja is a fast, expressive, extensible templating engine. Special placeholders 
 ```
 ### flash
 ```python
+from flask render_template,url_for
+# send message to next page for printing Alters
 flash(f'{request.form['code']} short name has already been taken, please select another name!!')
+return redirect(url_for('home'))
+```
+```jinja
+<!-- jinja to iterate through all messages -->
+{% for message in get_flashed_messages() %}
+<div class="alert message">
+  {{ message }}
+  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+  <span style="margin-right:0px;" class="closebtn" aria-hidden="true" onclick="this.parentElement.parentElement.style.display='none';">&times;</span>
+  </button>
+</div>
+{% endfor %}
 ```
 # Adding requests to function
 
 ```python
+from flask import render_template,redirect, url_for
 @app.route('/your-url',methods=['POST','GET']) #  about page
 def your_url():
     if request.method =='POST':
@@ -147,5 +162,22 @@ def redirect_to_url(code):
 def page_not_found(error):
     return render_template('page_not_found.html'),404
 ```
+# Session
+```python
+from flask import render_template, request, redirect, url_for,flash
+```python
+session[ip+request.form['code']] = True
 
+@app.route('/') #  home page
+def home():
+    return render_template("home.html",codes=session.keys()) # sends list of keys
+```
+
+```jinja
+  {% for code in codes %}
+  <a href="{{ url_for('redirect_to_url',code=code) }}" style="color:white;">
+  <li>{{code}}</li>
+  </a>
+  {% endfor %}
+```
 
