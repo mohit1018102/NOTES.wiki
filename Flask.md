@@ -70,4 +70,48 @@ FLASK_DEBUG=1
 ```
 * no need to set env every time, it gets automatically loaded on **pipenv shell**
 
+# File Structure
+```cmd
 
+├───static            <--- for static data like css,js,files,icon,image
+│   ├───bootstrap
+│   │   ├───css
+│   │   └───js
+│   ├───css
+│   ├───files
+│   ├───icon
+│   └───image
+└───templates         <------ contains web pages HTML (default place for program)
+|___urlshort.py      <------- app
+```
+
+# Route
+**@app.route('/')** decorator binds a URL to the function beneath it. For example:
+```python
+@app.route('/')
+def home():
+    return 'Hello, Flask!'
+```
+# Render Template
+```python
+@app.route('/') #  home page
+def home():
+    return render_template("home.html",name="MOHIT) # return HTML page and name passed to HTML page for processing using jinja
+```
+# Jinja
+Jinja is a fast, expressive, extensible templating engine. Special placeholders in the template allow writing code similar to Python syntax.
+* home.html
+```HTML
+<h1> hello {{name}} !! </h1>
+```
+# Adding requests to function
+
+```python
+@app.route('/your-url',methods=['POST','GET']) #  about page
+def your_url():
+    if request.method =='POST':
+        #do something
+    else:
+        # blocking get access, redirected to home
+        return redirect(url_for('home'))
+```
